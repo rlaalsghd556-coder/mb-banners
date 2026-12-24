@@ -1048,6 +1048,8 @@
         var bn = h && q('[data-mbx-root] .mbx[data-mbg="' + String(h.g).replace(/[^0-9a-z]/gi, '') + '"]');
         if (!bn || !/^[^{}<>;]+$/.test(h.sel || '')) return;
         hc += h.sel + '{display:none!important}';
+        var sk = q(h.sel);   // 배너를 스킨 구역이 있던 바로 그 자리에 둔다(순서가 스킨과 같아지게)
+        if (sk && sk.parentNode) { var w = document.createElement('div'); w.setAttribute('data-mbx-root', 'at'); sk.parentNode.insertBefore(w, sk); w.appendChild(bn); }
         if (h.id && /^[\w-]+$/.test(h.id)) {
           var old = document.getElementById(h.id);
           if (old && old !== bn) { old.removeAttribute('id'); UNDO.push(function () { old.id = h.id; }); }
