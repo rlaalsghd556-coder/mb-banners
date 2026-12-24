@@ -19,14 +19,25 @@
     '.mbx-b{display:inline-block;font-style:normal;font-weight:600;font-size:16px;padding:10px 22px;border-radius:4px;margin-top:8px}',
     '.mbx-slide>.mbx-bn{display:none}.mbx-slide>.mbx-bn.mbx-on{display:block}',
     '.mbx-slide .mbx-x{min-height:440px}.mbx-slide .mbx-img>.mbx-x{min-height:0}',
+    // 크기 기준(PC): 슬라이드 화면 폭 × 높이 650, 나머지는 가운데 1280 폭
+    '.mbx-slide>.mbx-img>img{aspect-ratio:1920/650;max-height:650px;object-fit:cover}',
+    '.mbx-pc.mbx-slide .mbx-x{padding:40px max(60px,calc(50% - 640px))}',
+    '.mbx-slide>.mbx-al>img{object-position:right center}.mbx-slide>.mbx-ar>img{object-position:left center}',   // 글이 왼쪽이면 사진은 오른쪽을 살린다
     '.mbx-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:2px;z-index:2}',
     '.mbx-dot{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer}',
     '.mbx-dot:after{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:50%;background:#fff;border:1px solid #333}',
     '.mbx-dot.mbx-on:after{background:#333}',
     '.mbx-strip .mbx-x{flex-direction:row;align-items:center;justify-content:center;gap:16px;padding:12px 24px;min-height:0}',
     '.mbx-strip .mbx-t{font-size:16px}.mbx-strip .mbx-s{font-size:14px}.mbx-strip .mbx-b{font-size:14px;padding:3px 10px;margin:0}',
-    '.mbx-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:24px 28px;max-width:1280px;margin:0 auto}',
+    '.mbx-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px 28px;max-width:1336px;margin:0 auto}',
+    '.mbx-grid.mbx-n3{grid-template-columns:repeat(3,1fr)}.mbx-grid.mbx-n4{grid-template-columns:repeat(4,1fr)}',
+    '.mbx-grid>.mbx-img>img{aspect-ratio:2/1;object-fit:cover}.mbx-grid.mbx-n3>.mbx-img>img,.mbx-grid.mbx-n4>.mbx-img>img{aspect-ratio:1/1}',
     '.mbx-grid .mbx-x{padding:30px;min-height:240px}.mbx-grid .mbx-t{font-size:26px}',
+    '.mbx-grid.mbx-n3 .mbx-x,.mbx-grid.mbx-n4 .mbx-x{padding:20px;min-height:200px}.mbx-grid.mbx-n3 .mbx-t,.mbx-grid.mbx-n4 .mbx-t{font-size:22px}.mbx-grid.mbx-n3 .mbx-s,.mbx-grid.mbx-n4 .mbx-s{font-size:15px}',
+    '.mbx-grid .mbx-img>.mbx-x{min-height:0}',
+    '.mbx-full{max-width:1280px;margin-left:auto;margin-right:auto}',
+    '.mbx-full>.mbx-tall{display:grid;grid-template-columns:1fr 1fr}.mbx-full>.mbx-tall>img{aspect-ratio:1/1;height:100%;object-fit:cover}.mbx-full>.mbx-tall>.mbx-x{position:static;min-height:0}',
+    '.mbx-main.mbx-grid{margin-top:56px;margin-bottom:56px}.mbx-main.mbx-full{margin-top:80px;margin-bottom:80px}',
     '.mbx-pop{position:fixed;left:32px;top:130px;width:340px;max-width:calc(100% - 40px);background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.28);z-index:9990}',
     '.mbx-pop.mbx-pv{position:absolute;z-index:3}',
     '.mbx-pop .mbx-x{padding:24px;min-height:320px}.mbx-pop .mbx-t{font-size:24px}.mbx-pop .mbx-s{font-size:16px}',
@@ -36,6 +47,10 @@
     '.mbx-mo.mbx-slide .mbx-x{min-height:360px}.mbx-mo.mbx-slide .mbx-img>.mbx-x{min-height:0}',
     '.mbx-mo.mbx-strip .mbx-x{padding:9px 12px;gap:8px}.mbx-mo.mbx-strip .mbx-t{font-size:13px}.mbx-mo.mbx-strip .mbx-s{display:none}',
     '.mbx-mo.mbx-grid{grid-template-columns:1fr;padding:16px;gap:10px}.mbx-mo.mbx-grid .mbx-x{min-height:160px;padding:22px 18px}.mbx-mo.mbx-grid .mbx-t{font-size:20px}',
+    '.mbx-mo.mbx-grid.mbx-n3,.mbx-mo.mbx-grid.mbx-n4{grid-template-columns:1fr 1fr}.mbx-mo.mbx-grid.mbx-n3 .mbx-x,.mbx-mo.mbx-grid.mbx-n4 .mbx-x{padding:12px;min-height:0}.mbx-mo.mbx-grid.mbx-n3 .mbx-t,.mbx-mo.mbx-grid.mbx-n4 .mbx-t{font-size:17px}.mbx-mo.mbx-grid.mbx-n3 .mbx-s,.mbx-mo.mbx-grid.mbx-n4 .mbx-s{font-size:12px}',
+    '.mbx-mo.mbx-slide>.mbx-img>img{aspect-ratio:720/767;max-height:none}',
+    '.mbx-mo.mbx-full>.mbx-tall{grid-template-columns:1fr}',
+    '.mbx-mo.mbx-main.mbx-grid{margin-top:16px;margin-bottom:16px}.mbx-mo.mbx-main.mbx-full{margin-top:40px;margin-bottom:40px}',
     '.mbx-mo.mbx-pop{left:20px;right:20px;top:110px;width:auto}',
     '.mbx-vd{max-width:1080px;margin:0 auto;padding:40px 20px;text-align:center}.mbx-vd .mbx-t{font-size:30px;margin-bottom:8px}.mbx-vd .mbx-s{margin-bottom:20px}',
     '.mbx-vf{position:relative;padding-top:56.25%;background:#111;color:#fff}.mbx-vf iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}.mbx-vf>span{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:15px}',
@@ -140,7 +155,7 @@
       (b.btn ? '<em class="mbx-b" style="background:' + col(b.btnBg, '#1d2420') + ';color:' + col(b.btnColor, '#fff') + '">' + esc(b.btn) + '</em>' : '');
     if (b.html) txt += '<span class="mbx-h">' + b.html + '</span>';
     if (!src && !txt) return '';
-    return '<' + tag + (h ? ' href="' + esc(h) + '"' + (b.target === 'blank' ? ' target="_blank" rel="noopener"' : b.target === 'parent' ? ' target="_parent"' : '') : '') + ' class="mbx-bn' + (src ? ' mbx-img' : '') + (first ? ' mbx-on' : '') +
+    return '<' + tag + (h ? ' href="' + esc(h) + '"' + (b.target === 'blank' ? ' target="_blank" rel="noopener"' : b.target === 'parent' ? ' target="_parent"' : '') : '') + ' class="mbx-bn mbx-a' + al + (src ? ' mbx-img' : '') + (first ? ' mbx-on' : '') +
       '"' + (b.id ? ' data-mbb="' + esc(b.id) + '"' : '') + ' style="background-color:' + col(b.bg, 'transparent') + ';color:' + col(b.color, '#1d2420') + '">' +
       (src ? '<img src="' + esc(src) + '" alt="' + esc(b.alt || (txt ? '' : (b.title || ''))) + '"' + (first ? '' : ' loading="lazy"') + '>' : '') +
       (txt ? '<span class="mbx-x mbx-' + al + '">' + txt + '</span>' : '') + '</' + tag + '>';
@@ -150,7 +165,7 @@
   MB.html = function (g, o) {
     var bs = (g.banners || []).filter(MB.live);
     if (!bs.length) return '';
-    var cls = 'mbx mbx-' + g.type + ' mbx-' + o.mode, id = ' data-mbg="' + esc(g.id) + '"';
+    var cls = 'mbx mbx-' + g.type + ' mbx-' + o.mode + (g.place === '메인' ? ' mbx-main' : '') + (g.type === 'grid' && bs.length > 2 ? ' mbx-n' + Math.min(bs.length, 4) : ''), id = ' data-mbg="' + esc(g.id) + '"';
     if (g.type === 'popup' || g.type === 'bpop') {
       var one = banner(bs[0], o, true);
       if (!one) return '';
@@ -200,6 +215,20 @@
     if (t.getAttribute('data-mbx') === 'today') { try { localStorage.setItem('mbx-hide-' + root.getAttribute('data-mbg'), MB.today()); } catch (x) { } }
     root.remove();
   });
+
+  // Full 배너: 사진이 세로로 길거나 정사각형이고 글이 있으면 사진 반 · 글 반으로 나눈다(화면 폭에 꽉 채우면 너무 커진다)
+  function lum(c) { var m = /(\d+)[^\d]+(\d+)[^\d]+(\d+)/.exec(c || ''); return m ? (.299 * m[1] + .587 * m[2] + .114 * m[3]) / 255 : -1; }
+  MB.fit = function (im) {
+    var bn = im.parentElement, root = bn && bn.parentElement;
+    if (!root || !root.classList || !root.classList.contains('mbx-full') || !bn.classList.contains('mbx-img') || !im.naturalWidth) return;
+    var tall = im.naturalHeight / im.naturalWidth > .6 && !!bn.querySelector(':scope > .mbx-x');
+    bn.classList.toggle('mbx-tall', tall);
+    if (!tall) return;
+    var cs = getComputedStyle(bn), a = lum(cs.color), b = lum(cs.backgroundColor);
+    if (/rgba\(.*,\s*0\)$|transparent/.test(cs.backgroundColor)) b = 1;
+    if (a >= 0 && b >= 0 && Math.abs(a - b) < .35) bn.style.color = b > .5 ? '#1d2420' : '#ffffff';   // 사진 위에 얹던 글 색이 바탕과 같으면 안 보인다
+  };
+  document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.parentElement && t.parentElement.classList.contains('mbx-bn')) MB.fit(t); }, true);
 
   function addCss() {
     if (document.getElementById('mbx-css')) return;
@@ -1012,6 +1041,22 @@
       }
       if (pops) put(place + '-popup', pops, document.body, 'beforeend');
     });
+    // 스킨에 원래 있던 구역 가리기: 같은 내용을 배너로 켜 두었을 때 두 번 나오지 않게 한다(자료의 hide = [{ g:그룹, sel:스킨 구역, id:옮길 이름표 }])
+    if (isMain()) {
+      var hc = '';
+      (data.hide || []).forEach(function (h) {
+        var bn = h && q('[data-mbx-root] .mbx[data-mbg="' + String(h.g).replace(/[^0-9a-z]/gi, '') + '"]');
+        if (!bn || !/^[^{}<>;]+$/.test(h.sel || '')) return;
+        hc += h.sel + '{display:none!important}';
+        if (h.id && /^[\w-]+$/.test(h.id)) {
+          var old = document.getElementById(h.id);
+          if (old && old !== bn) { old.removeAttribute('id'); UNDO.push(function () { old.id = h.id; }); }
+          bn.id = h.id;
+          if (location.hash === '#' + h.id) setTimeout(function () { if (bn.scrollIntoView) bn.scrollIntoView(); }, 300);
+        }
+      });
+      if (hc) { var hs = document.createElement('style'); hs.setAttribute('data-mbx-root', 'hide'); hs.textContent = hc; document.head.appendChild(hs); }
+    }
   }
 
   // 스킨의 원래 요소를 옮기거나 고친 것은 여기에 되돌리는 방법을 쌓아 두고, 다시 그릴 때 먼저 되돌린다
